@@ -1,0 +1,15 @@
+# Pinned MiVOLO CPU stack, also used by the independent public Demo runtime.
+# Keep this separate from the optional TensorFlow/CORAL research environment.
+# Install torch/torchvision first from https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+timm==0.8.13.dev0
+numpy==1.26.4
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+scipy==1.14.1
+safetensors==0.4.5
+psutil==6.1.1
+huggingface-hub==0.30.2
+transformers==4.51.0
+accelerate==1.8.1

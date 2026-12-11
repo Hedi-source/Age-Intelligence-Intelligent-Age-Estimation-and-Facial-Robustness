@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "reference": "mobilenetv2_coral_seed_43_full_image_v1",
+  "model_sha256": "138568fcb42cd1b5be8dc53fc8fb7fad32c903bcd54fffbaea507aa8f6ac0f29",
+  "detector_model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "calibrator_sha256": "fe858e18d420e0bbdb7622f9091f6867a1dfdb222ad055b983c33578f332f581",
+  "calibration_metadata_sha256": "49101cf82e2254a108b58115d761fd53ba56297bf16777e950c01621580253e7",
+  "pipeline": {
+    "preprocessing_id": "yunet2023mar_thr_0p600000_square_margin_0p000000_max1280_rgb128_mobilenetv2_v1",
+    "image_size": 128,
+    "crop_margin_ratio": 0.0,
+    "detector_score_threshold": 0.6,
+    "detector_nms_threshold": 0.3,
+    "detector_top_k": 5000,
+    "detector_max_side": 1280,
+    "selection": "largest_box_area",
+    "orientation": "pillow_exif_transpose",
+    "color": "RGB_uint8_detector_BGR",
+    "crop": "square_max_box_dimension_black_pad",
+    "resize": "tensorflow_bilinear_antialias",
+    "normalization": "mobilenet_v2_minus_one_to_one",
+    "point_decoder": "expected_age",
+    "interval": "discrete_equal_tailed_pmf"
+  }
+}

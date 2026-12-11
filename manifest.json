@@ -1,0 +1,157 @@
+{
+  "archive_timestamp_policy": "Fixed ZIP timestamp 1980-01-01 for reproducible packaging; not source creation time",
+  "excluded": [
+    "weights",
+    "datasets",
+    "images",
+    "final test records and grants",
+    "virtual environments",
+    "local historical reports"
+  ],
+  "feature_revision": "interactive-face-selection-v1",
+  "files": [
+    {
+      "bytes": 3786,
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "97bc4490c910a7b107c92f635ceac01757563e32e0653c53efb8ef705dc58fda"
+    },
+    {
+      "bytes": 1406,
+      "path": "artifacts/mivolo_absolute_calibration_v1/calibrator_80.json",
+      "sha256": "35ffaddfa7fec87af0a5cd6a8159003c1f81b38718a13fad53c985b5e7d2d317"
+    },
+    {
+      "bytes": 1407,
+      "path": "artifacts/mivolo_absolute_calibration_v1/calibrator_90.json",
+      "sha256": "03ed57b0b883c06e05e5e6d4417b9f14be058946410513806dd115e2444cf5f0"
+    },
+    {
+      "bytes": 3334,
+      "path": "artifacts/mivolo_absolute_calibration_v1/protocol_lock.json",
+      "sha256": "fcbb5b323c911634ef48a4e9cb9679a7505a2d0690e641cb48a84bddcda435df"
+    },
+    {
+      "bytes": 4865,
+      "path": "artifacts/mivolo_pilot/downloads.json",
+      "sha256": "9390ed2b6c9f80b5506416c799b4c31f85c545d1e1cdd6bcf60d31f49cd1645c"
+    },
+    {
+      "bytes": 11357,
+      "path": "artifacts/mivolo_pilot/upstream/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "bytes": 15642,
+      "path": "artifacts/mivolo_pilot/upstream/README.md",
+      "sha256": "31c5e4c7bb0480e0603188dc1571314f788446fdc27605458fca2a4b9ed6460d"
+    },
+    {
+      "bytes": 0,
+      "path": "artifacts/mivolo_pilot/upstream/mivolo/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "artifacts/mivolo_pilot/upstream/mivolo/data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8646,
+      "path": "artifacts/mivolo_pilot/upstream/mivolo/data/misc.py",
+      "sha256": "70ce8fca4fe0633a5b6bb02115a204ff997f358d59baefac4fd68b8c6d7269cf"
+    },
+    {
+      "bytes": 0,
+      "path": "artifacts/mivolo_pilot/upstream/mivolo/model/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4353,
+      "path": "artifacts/mivolo_pilot/upstream/mivolo/model/create_timm_model.py",
+      "sha256": "ba6186ea436cfb359d56ae92a5b8c330c9092b4e9ac3a279a7e18f85c46d9999"
+    },
+    {
+      "bytes": 4122,
+      "path": "artifacts/mivolo_pilot/upstream/mivolo/model/cross_bottleneck_attn.py",
+      "sha256": "0059a50fae8155a5f6675b318973139495629593666710a7f24c60f324aafa5d"
+    },
+    {
+      "bytes": 13301,
+      "path": "artifacts/mivolo_pilot/upstream/mivolo/model/mivolo_model.py",
+      "sha256": "1ffe5743d91b2a4519a6d2ff9e45af931472c1521b9cc2b64b492e0ade97111a"
+    },
+    {
+      "bytes": 3830,
+      "path": "artifacts/mivolo_pilot/weights/v2/README.md",
+      "sha256": "cd97ee92f07b9583a4c3a5d6c1d5e03d0c145decf81bed4291995959002229e7"
+    },
+    {
+      "bytes": 924,
+      "path": "artifacts/mivolo_pilot/weights/v2/config.json",
+      "sha256": "aa273722873361e4e77b0cea20d02311eb5bf39e521d8a09c66a5365d4ec4e9c"
+    },
+    {
+      "bytes": 1462,
+      "path": "artifacts/mivolo_pilot/weights/v2/configuration_mivolo.py",
+      "sha256": "57f3d4192625d1d1d73c60ba8777de24a1a868455e90e889e68eeb84c4b14ff9"
+    },
+    {
+      "bytes": 1513,
+      "path": "artifacts/mivolo_pilot/weights/v2/mivolo_image_processor.py",
+      "sha256": "2e553f2b7f80223061f957e6d0ad6df009d5c5904b81836777701dce622d6311"
+    },
+    {
+      "bytes": 5255,
+      "path": "artifacts/mivolo_pilot/weights/v2/modeling_mivolo.py",
+      "sha256": "051b3b83cc1829d1d646dde2a0d65b73847afb34841c27cf61dfbdd79c7c8f4b"
+    }
+  ],
+  "intended_release_tag": "v1.0.0",
+  "official_downloads": [
+    {
+      "bytes": 115078528,
+      "path": "artifacts/mivolo_pilot/weights/v2/model.safetensors",
+      "sha256": "96efb47051c038ebeec74b73b4253c5fd000433e5afcab7deee0bd8f3fa7bf18",
+      "url": "https://huggingface.co/iitolstykh/mivolo_v2/resolve/e8bdd8aec21ae468cbfe73b41f52550105ad8fbf/model.safetensors"
+    },
+    {
+      "bytes": 232589,
+      "path": "artifacts/models/face_detection_yunet_2023mar.onnx",
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "url": "https://github.com/opencv/opencv_zoo/raw/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"
+    }
+  ],
+  "package": "agelens-demo-support-v1.0.0",
+  "publication_status": "Prepared for authenticated private v1.0.0 delivery; status is packaging-time provenance",
+  "runtime_contract": "mivolo-public-runtime-v1",
+  "runtime_contract_sha256": "f0ee7496aa5492ec944ab47cfc2d78039558e0ad753f29f47d61651c65377193",
+  "runtime_source_hashes": {
+    "scripts/mivolo_absolute_calibration_support.py": "8b5e1b5fd524f321a80bbbe46246393edfb2fa9f653ec1e3784562437f8bd134",
+    "scripts/mivolo_validation_support.py": "7f4a4bd33b22cd6b90d96518fd522801e11eaad63666443a2d1250f799ad850b",
+    "scripts/prepare_mivolo_pilot.py": "465c84b7b8b6dbb4d8f390c601ba2c0fc39c5f49bfa6d97a44c1ee230fdac78d",
+    "scripts/run_mivolo_pilot.py": "6c4a19196d9e8e9edfdbc39adab9775b65ec191d7a7d427e7f8985a400d87aea",
+    "scripts/serve_backend.py": "aeecbda6cca9f1f1ce67cbf4b8074fe1b9a1d955ff1be833eeedbeee60135163",
+    "scripts/serve_public_mivolo_backend.py": "2550fb38f36f4613e8fb437de655a93666ee4c359c46032a8c5413dda49f4b2c",
+    "src/age_intelligence/__init__.py": "d6db623c3063707f0159f19f2b4b9fec70ef3ff82caf3f38e16f10367c8f1b5a",
+    "src/age_intelligence/backend/__init__.py": "2bae16b504cb4ffd6f25be8fcb7d74940ca7d3ef67f47f1d0b30de73565d37ce",
+    "src/age_intelligence/backend/app.py": "e83019abd1e266707ebe2ba95ac76c2bf1aaa4f9ef245c3532ffb1fff1e2afd1",
+    "src/age_intelligence/backend/mivolo_service.py": "9f4570cc4e61422492047dfa7ab86eb5796daec5b07d66516ad5c9748997c1d1",
+    "src/age_intelligence/backend/public_mivolo_app.py": "c5a518e51aa6aa4a5a84315a176804a8b7b1550f5cf917a80ac73bbca6aed951",
+    "src/age_intelligence/backend/public_mivolo_service.py": "b7ebf903739fc8c7974bdfd7301ce372b74c28dbb6c86d8ac2ce06dafc3bbd9c",
+    "src/age_intelligence/backend/service.py": "ab9679120855584dbb20c91b84483147eb1c7dc6101a08ba6d3c0899f9a67263",
+    "src/age_intelligence/evaluation/__init__.py": "39c3a18ea767d035253c0e17ae00474bc7196a7d0ae6b0ce156c6c5a7d4f3fb0",
+    "src/age_intelligence/evaluation/interval_calibration.py": "8bbd9729d152573ab515a486bd74218fb39b787b09de5904faecab2e54ccc616",
+    "src/age_intelligence/inference/__init__.py": "9ff7dd54ac9baee8d2efb9b98468d28c19d7aaf718ac02962b279943bcd39740",
+    "src/age_intelligence/inference/age_predictor.py": "6bac128ef258fe656e0a12cc26fd36e57a20421922fab2dcb0e41711e2d7bee7",
+    "src/age_intelligence/inference/calibration_binding.py": "64dc0091159e6f3ff8bd166a374c99680afdd9d72842b3c846d08e9a146a4046",
+    "src/age_intelligence/inference/face_detection.py": "7f07bd682b6272d47c10b3be543c4b5a89ae0530add1a4e2690e60a246717930",
+    "src/age_intelligence/inference/mivolo_predictor.py": "15fb56ed89124d5876a0132cf5c5d1cb5c90b8e836cbd22c17acf3e091a924ce",
+    "src/age_intelligence/inference/public_mivolo.py": "9e2f57e69d37ce81b0b8a0e54ff748dc21c9bb568d52a6f587ae66bcab01868d"
+  },
+  "runtime_support_bytes": 81417,
+  "runtime_support_count": 18,
+  "runtime_support_inventory_sha256": "e9ed9b71ee12a1a7ed8ceef07f4a33c53e65d0752f98ce437a947dc812d7477f",
+  "schema_version": 1,
+  "source_commit": "36a16318f0b23e71d902231aeda7e0461e006d35",
+  "source_revision_policy": "Use the exact source_commit or a verified release descendant retaining identical pinned runtime source/configuration. The future tag SHA is not asserted here."
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برچسب‌گذاری کور شرایط طبیعی — Age Intelligence</title>
+<style>
+[hidden]{display:none!important}body{font:16px Tahoma,sans-serif;background:#f4f6fb;color:#142139;margin:20px;line-height:1.8}h1{font-size:23px}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}.panel{background:white;border:1px solid #ccd4e0;border-radius:12px;padding:18px}
+.scene{position:relative;display:inline-block;max-width:100%;line-height:0}.scene img{max-width:100%;max-height:76vh;object-fit:contain;display:block}
+#box{position:absolute;border:3px solid #00e3dd;box-sizing:border-box;pointer-events:none}label{display:block;margin:10px 0}
+select,input,textarea,button{font:inherit;padding:6px;border:1px solid #95a3b8;border-radius:5px}select{width:100%}textarea{width:95%}
+button{cursor:pointer;background:#e6eeff;margin:4px}button:disabled{opacity:.5}#status{font-weight:bold}.warn{color:#8f3300}
+.small{font-size:13px}details{margin:12px 0}#form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:850px){.layout,#form{grid-template-columns:1fr}}
+</style>
+<h1>بررسی شرایط طبیعی تصویر — بدون نمایش سن و خطای مدل</h1>
+<p>فقط شرایط قابل مشاهدهٔ چهرهٔ داخل کادر را ثبت کن. از حدس‌زدن سن، جنسیت یا هویت خودداری کن. اگر مطمئن نیستی «نامشخص» را انتخاب کن. وجود عینک به‌تنهایی به معنای پوشیدگی مات نیست.</p>
+<details><summary>راهنمای معیارها و محدودیت زمان</summary>
+<p>عینک: عینک واقعی قابل مشاهده، از جمله آفتابی؛ نوع آن را در یادداشت بنویس. موی صورت: ریش یا سبیل قابل مشاهده. زاویه: چرخش سه‌بعدی واضح به طرفین یا بالا/پایین؛ کج‌بودن دوبعدی سر را جدا ثبت کن. حالت: لبخند، خنده یا حالت غیرخنثی واضح. پوشیدگی: مانع واقعی مانند دست، مو یا ماسک روی اجزای صورت؛ عینک شفاف خودکار پوشیدگی محسوب نمی‌شود.</p>
+<p>نور: از بین رفتن محسوس جزئیات بر اثر سایه یا روشنایی؛ رنگ پوست معیار نیست. پس‌زمینه را از کل تصویر قضاوت کن. کادر فقط بزرگ‌ترین چهرهٔ تشخیص‌داده‌شده است. اگر چند نفر، کادر اشتباه یا ابهام در فرد هدف وجود دارد، ابهام را ثبت کن؛ چهره را عوض نکن. اگر چهره تشخیص داده نشده، حضور بصری چهره را ثبت کن و موارد غیرقابل قضاوت را نامشخص بگذار.</p>
+<p>حداکثر حدود دو ساعت برای کل بررسی انسانی. اگر تمام نشد، خروجی ناقص را ذخیره کن؛ نمونه‌ها را جایگزین نکن. مرورگر را در همین رایانه و ترجیحاً همین نشانی فایل باز کن؛ برای اطمینان مرتب خروجی پشتیبان بگیر.</p>
+</details>
+<div class="panel">
+<label>شناسهٔ بررسی‌کننده (نام مستعار کافی است): <input id="reviewer" placeholder="مثلاً reviewer-1"></label>
+<label>نقش: <select id="role"><option value="primary">بررسی اصلی ۱۲۰ تصویر</option><option value="secondary">بررسی‌کنندهٔ دوم — ۲۴ تصویر ثابت</option></select></label>
+<label><input id="blind" type="checkbox"> هنگام برچسب‌گذاری سن واقعی، پیش‌بینی سن و خطای این نمونه‌ها را ندیده‌ام.</label>
+<label id="independentLabel" hidden><input id="independent" type="checkbox"> این بررسی را واقعاً فرد دومی انجام داده که برچسب‌های بررسی‌کنندهٔ اول را ندیده است.</label>
+<button id="export">ذخیرهٔ خروجی و پشتیبان</button>
+<label class="small">بازیابی فایل خروجی قبلی: <input id="import" type="file" accept=".json"></label>
+<p id="status"></p><p id="message" class="warn"></p>
+</div>
+<div class="layout">
+<section class="panel"><h2 id="caption"></h2><p id="detection"></p>
+<div class="scene"><img id="image" alt="تصویر اصلی منتخب"><div id="box"></div></div>
+<p><a id="original" target="_blank" rel="noopener">بازکردن تصویر اصلی در اندازهٔ کامل</a></p>
+<button id="previous">قبلی</button><button id="next">ذخیره و بعدی</button>
+<label>رفتن به شمارهٔ تصویر: <input id="jump" type="number" min="1" value="1" style="width:80px"></label>
+</section>
+<section class="panel"><div id="form"></div><label>یادداشت کوتاه دربارهٔ نشانه‌های قابل مشاهده، عینک آفتابی، ابهام یا نیاز به مرور:<textarea id="notes" rows="3" maxlength="2000"></textarea></label>
+<p class="small">پیش‌بینی‌ها و خطاها در این صفحه وجود ندارند. همهٔ دسته‌ها را صریح انتخاب کن؛ هیچ برچسبی به‌صورت پیش‌فرض ثبت نمی‌شود. اطلاعات در مرورگر ذخیره می‌شوند؛ فایل خروجی پشتیبان اصلی توست.</p></section>
+</div>
+<script>
+const DATA=__BLINDED_DATA__;
+const TEXT={glasses:['عینک واقعی',{visible:'قابل مشاهده',no:'ندارد',uncertain:'نامشخص'}],
+facial_hair:['ریش یا سبیل',{visible:'قابل مشاهده',no:'ندارد',uncertain:'نامشخص'}],
+pose:['زاویهٔ سه‌بعدی چهره',{near_frontal:'تقریباً روبه‌رو',clearly_nonfrontal:'زاویهٔ سه‌بعدی واضح',uncertain:'نامشخص'}],
+roll:['کج‌بودن دوبعدی سر',{visible:'قابل مشاهده',no:'ندارد',uncertain:'نامشخص'}],
+expression:['حالت چهره',{approximately_neutral:'تقریباً خنثی',visibly_nonneutral:'به‌وضوح غیرخنثی',uncertain:'نامشخص'}],
+occlusion:['پوشیدگی واقعی اجزای صورت',{visible:'قابل مشاهده',no:'ندارد',uncertain:'نامشخص'}],
+exposure:['شرایط نور',{detail_loss:'ازبین‌رفتن محسوس جزئیات',ordinary:'معمولی',uncertain:'نامشخص'}],
+background:['پس‌زمینهٔ تصویر اصلی',{plain:'ساده',busy:'شلوغ',uncertain:'نامشخص'}],
+manual_face_presence:['آیا در تصویر چهره می‌بینی؟',{yes:'بله',no:'خیر',uncertain:'نامشخص'}],
+target_ambiguity:['ابهام در چهرهٔ هدف یا کادر',{no_obvious_ambiguity:'ابهام آشکاری نمی‌بینم',uncertain:'نامشخص یا دارای ابهام'}]};
+const $=id=>document.getElementById(id);let index=0,labels={},activeSeconds=0,storageOK=true;
+const key=role=>'natural-condition-audit:'+DATA.selection_sha256+':'+role;
+function saveLocal(){try{localStorage.setItem(key($('role').value),JSON.stringify({labels,reviewer:$('reviewer').value,blind:$('blind').checked,activeSeconds}));}catch(e){storageOK=false;$('message').textContent='ذخیره در مرورگر ممکن نشد؛ مرتب فایل خروجی بگیر.';}}
+function restore(){try{const old=JSON.parse(localStorage.getItem(key($('role').value))||'{}');labels=old.labels||{};activeSeconds=old.activeSeconds||0;$('reviewer').value=old.reviewer||'';$('blind').checked=old.blind||false;}catch(e){labels={};activeSeconds=0;}}
+function images(){return $('role').value==='primary'?DATA.images:DATA.images.filter(x=>DATA.reviewer24_ids.includes(x.id));}
+function complete(r){return r&&Object.entries(DATA.fields).every(([k,v])=>v.includes(r[k]));}
+function current(){return images()[index];}
+function collect(){const r={sample_id:current().id,notes:$('notes').value};for(const k of Object.keys(DATA.fields))r[k]=$('f_'+k).value;labels[r.sample_id]=r;saveLocal();progress();}
+function progress(){const n=images().filter(x=>complete(labels[x.id])).length;$('status').textContent=`تکمیل‌شده: ${n} از ${images().length} — زمان تقریبی فعال: ${Math.floor(activeSeconds/60)} دقیقه`;if(activeSeconds>=7200)$('message').textContent='بودجهٔ دو ساعته رسیده است؛ خروجی را ذخیره کن و بررسی را متوقف کن، حتی اگر ناقص است.';}
+function show(){const r=current(),old=labels[r.id]||{};$('independentLabel').hidden=$('role').value!=='secondary';$('caption').textContent=`${r.id} — تصویر ${index+1} از ${images().length}`;
+$('detection').textContent=r.face_count===0?'هیچ چهره‌ای توسط آشکارساز پیدا نشده است.':r.face_count===1?'یک چهره تشخیص داده شده؛ شرایط همین چهره را ثبت کن.':`${r.face_count} چهره تشخیص داده شده؛ کادر بزرگ‌ترین چهره است. ابهام هدف را بررسی کن.`;
+$('image').src=r.image;$('original').href=r.original_uri;const b=$('box');b.style.display=r.box?'block':'none';if(r.box){b.style.left=(r.box[0]*100)+'%';b.style.top=(r.box[1]*100)+'%';b.style.width=(r.box[2]*100)+'%';b.style.height=(r.box[3]*100)+'%';}
+for(const k of Object.keys(DATA.fields))$('f_'+k).value=old[k]||'';$('notes').value=old.notes||'';$('previous').disabled=index===0;$('next').textContent=index===images().length-1?'ذخیرهٔ آخرین تصویر':'ذخیره و بعدی';$('jump').value=index+1;$('jump').max=images().length;progress();}
+for(const [k,choices] of Object.entries(DATA.fields)){const label=document.createElement('label');label.textContent=TEXT[k][0];const s=document.createElement('select');s.id='f_'+k;const blank=document.createElement('option');blank.value='';blank.textContent='انتخاب کن';s.appendChild(blank);for(const v of choices){const o=document.createElement('option');o.value=v;o.textContent=TEXT[k][1][v];s.appendChild(o);}s.addEventListener('change',collect);label.appendChild(s);$('form').appendChild(label);}
+$('notes').addEventListener('input',collect);$('reviewer').addEventListener('input',saveLocal);$('blind').addEventListener('change',saveLocal);
+$('next').onclick=()=>{collect();if(!complete(labels[current().id])){alert('همهٔ موارد را صریح انتخاب کن؛ در صورت تردید نامشخص بزن.');return;}index=Math.min(index+1,images().length-1);show();};
+$('previous').onclick=()=>{collect();index=Math.max(0,index-1);show();};$('jump').onchange=()=>{collect();index=Math.max(0,Math.min(images().length-1,Number($('jump').value)-1));show();};
+$('role').onchange=()=>{index=0;restore();show();};
+$('export').onclick=()=>{collect();if(!$('reviewer').value.trim()||!$('blind').checked){alert('شناسهٔ بررسی‌کننده و تأیید مشاهده‌نکردن سن و خطا لازم است.');return;}
+const result={selection_sha256:DATA.selection_sha256,role:$('role').value,reviewer:$('reviewer').value.trim(),blinding_confirmed:true,independent_review_confirmed:$('independent').checked,exported_at_utc:new Date().toISOString(),active_minutes:activeSeconds/60,complete:images().every(x=>complete(labels[x.id])),annotations:images().filter(x=>labels[x.id]).map(x=>labels[x.id])};
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));a.download=`natural_annotations_${result.role}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+$('import').onchange=async()=>{try{const d=JSON.parse(await $('import').files[0].text());if(d.selection_sha256!==DATA.selection_sha256||!['primary','secondary'].includes(d.role)||(DATA.review_only&&d.role!=='secondary'))throw Error('wrong selection');const allowed=d.role==='primary'?DATA.images.map(x=>x.id):DATA.reviewer24_ids;if(!Array.isArray(d.annotations)||d.annotations.some(r=>!allowed.includes(r.sample_id)))throw Error('wrong IDs');$('role').value=d.role;labels=Object.fromEntries(d.annotations.map(r=>[r.sample_id,r]));$('reviewer').value=d.reviewer||'';$('blind').checked=d.blinding_confirmed===true;$('independent').checked=d.independent_review_confirmed===true;activeSeconds=(d.active_minutes||0)*60;index=0;saveLocal();show();}catch(e){alert('فایل با این مطالعه سازگار نیست.');}};
+if(DATA.review_only){$('role').value='secondary';$('role').disabled=true;}
+setInterval(()=>{if(!document.hidden){activeSeconds+=10;saveLocal();progress();}},10000);restore();show();
+</script></html>

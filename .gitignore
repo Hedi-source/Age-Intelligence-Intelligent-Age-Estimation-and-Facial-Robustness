@@ -1,0 +1,38 @@
+# Local datasets and generated outputs
+/data/
+/datasets/
+/work/
+/artifacts/
+/outputs/
+/config/final_evaluation_authorization.json
+/config/final_evaluation_authorization.tmp
+/config/datasets.local.ps1
+
+# Python environments and caches
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Editor and notebook state
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Frontend dependencies, builds and local configuration
+frontend/node_modules/
+frontend/.next/
+frontend/.npm-cache/
+frontend/out/
+frontend/.verification/
+frontend/.env*
+!frontend/.env.example

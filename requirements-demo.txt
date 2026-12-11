@@ -1,0 +1,8 @@
+# CPU MiVOLO demo only. TensorFlow/CORAL are deliberately not installed.
+--extra-index-url https://download.pytorch.org/whl/cpu
+-r experiments/mivolo_pilot/requirements.txt
+-c requirements.txt
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+httpx==0.29.0

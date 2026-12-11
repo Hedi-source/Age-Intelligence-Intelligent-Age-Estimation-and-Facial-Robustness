@@ -1,0 +1,5 @@
+# Saved-record tests/reporting/figures only; Python 3.11.
+# Install into a NEW, separate environment. Do not update either inference env.
+# Direct numerical/plotting versions from the approved figure provenance.
+numpy==1.26.4
+matplotlib==3.8.4

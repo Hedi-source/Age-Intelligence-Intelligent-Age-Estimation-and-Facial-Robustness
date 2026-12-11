@@ -1,0 +1,68 @@
+.app-shell:has(.moon-home) { --sidebar-width: clamp(132px, 15vw, 218px); background: var(--canvas); }
+.app-shell:has(.moon-home) .sidebar { padding: clamp(24px, 3.2vw, 46px) clamp(12px, 1.5vw, 24px); }
+.app-shell:has(.moon-home) .brand small { display: none; }
+.app-shell:has(.moon-home) .navigation { margin-top: clamp(36px, 6vh, 68px); }
+.app-shell:has(.moon-home) .navigation a[aria-current] { background: #473b30; box-shadow: inset 2px 0 #b65342; }
+
+.moon-home {
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  overflow: clip;
+  background: var(--page-background);
+}
+.waves.home-top-waves {
+  inset: 0 0 auto auto;
+  width: 43%;
+  height: clamp(42px, 9vw, 110px);
+  opacity: .63;
+}
+.moon-waves {
+  position: absolute;
+  inset: auto 0 0;
+  height: 27%;
+  background: linear-gradient(transparent, rgb(142 166 157 / .14) 52%, rgb(211 188 153 / .24));
+  mask: url("/moon-waves.png") 0 0 / 56px 56px repeat;
+  opacity: .8;
+  pointer-events: none;
+}
+.moon-copy { position: relative; align-self: center; padding: 22px 0 26px var(--gutter); min-width: 0; z-index: 1; }
+.moon-welcome { display: flex; align-items: center; gap: .6em; color: var(--sand); font-size: clamp(17px, 1.75vw, 25px); font-weight: 500; }
+.moon-welcome::before { content: ""; width: 1.5em; height: 2px; background: #bb5c49; }
+.moon-title { display: block; color: var(--ink); font-size: clamp(56px, 7.3vw, 108px); font-weight: 735; line-height: 1.04; letter-spacing: -.082em; }
+.moon-title span { color: var(--celadon); }
+.moon-summary { max-width: 25ch; margin-top: 13px; font-size: clamp(16px, 1.8vw, 25px); line-height: 1.4; letter-spacing: -.035em; color: #cecbb9; }
+.moon-feature { display: flex; align-items: center; gap: 7px; margin-top: 15px; font-size: clamp(11px, 1.05vw, 15px); color: var(--muted); }
+.moon-feature svg { width: 1.25em; color: var(--celadon); }
+.moon-copy .journey-form { max-width: 370px; gap: 10px; margin-top: 22px; }
+.moon-copy .journey-form .button, .moon-copy .nickname-field { width: 100%; height: clamp(44px, 4.3vw, 58px); min-height: 44px; }
+.moon-art { isolation: isolate; position: relative; min-width: 0; }
+.moon-disc, .moon-outline { position: absolute; top: 12%; left: 1%; width: 88%; aspect-ratio: 1; border-radius: 50%; }
+.moon-disc { background: radial-gradient(circle at 30% 24%, #b04b38, #96322b 61%, #682924); }
+.moon-outline { top: 10.5%; left: 1.6%; width: 90%; border: 1px solid #c09b6d91; }
+.moon-photo { position: absolute; inset: 3% -5% 1% 0; mask-image: linear-gradient(black 68%, #000b 86%, transparent 99%); }
+.moon-photo img { object-fit: contain; object-position: 51% 100%; }
+
+@media (max-width: 700px) {
+  .app-shell:has(.moon-home) { padding-bottom: 0; grid-template-rows: auto minmax(0, 1fr); }
+  .app-shell:has(.moon-home) .sidebar {
+    position: relative; inset: auto; width: 100%; height: auto; min-height: 55px; margin: 0; padding: 4px clamp(9px, 3vw, 18px);
+    display: flex; align-items: center; justify-content: space-between; gap: 5px;
+    border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; box-shadow: none;
+  }
+  .app-shell:has(.moon-home) .brand { display: flex; gap: 5px; }
+  .app-shell:has(.moon-home) .brand-icon { width: 23px; }
+  .app-shell:has(.moon-home) .navigation { display: flex; gap: 3px; margin: 0; }
+  .app-shell:has(.moon-home) .navigation a { padding-inline: clamp(6px, 2vw, 12px); border-radius: 7px; }
+  .app-shell:has(.moon-home) .navigation svg { display: none; }
+  .moon-home { grid-template: auto minmax(285px, 1fr) / minmax(0,1fr); }
+  .moon-copy { padding: 18px clamp(18px, 5vw, 30px) 0; }
+  .moon-welcome { font-size: 15px; }
+  .moon-title { font-size: clamp(55px, 13vw, 72px); }
+  .moon-summary { margin-top: 6px; max-width: 35ch; }
+  .moon-feature { margin-top: 8px; }
+  .moon-copy .journey-form { margin-top: 12px; gap: 7px; max-width: 345px; }
+  .moon-disc, .moon-outline { width: min(68%, 32svh); top: 6%; left: 50%; translate: -50% 0; }
+  .moon-outline { width: min(69%, 33svh); top: 4%; }
+  .moon-photo { inset: 0; }
+  .moon-photo img { object-position: center 45%; }
+}
